@@ -37,6 +37,7 @@ seam_gap      = 0.1;     // glue gap per face
 peg_d         = 3;
 peg_h         = 1.2;
 peg_clear     = 0.4;     // on diameter
+tab_clear     = 0.15;    // per side, dovetail tabs in the tub and rim seams (raise it if they're tight)
 
 /* [Output] */
 part = "assembled";      // [assembled, exploded, section, tub_center, tub_legs, rim_center, rim_ends]
@@ -102,11 +103,33 @@ module hollows() {
 
 module pegs(d, h) {
     both() leg() for (y = [-1, 1]) {
-        translate([tub_seam - 5, y * (insert_width / 2 - 6.5), 0]) cylinder(d = d, h = h, $fn = 32);
+        translate([tub_seam - 14.6, y * (insert_width / 2 - 6.5), 0]) cylinder(d = d, h = h, $fn = 32);
         for (s = [tub_seam + bulkhead / 2, tub_leg - bulkhead / 2])
             translate([s, y * 30, 0]) cylinder(d = d, h = h, $fn = 32);
     }
 }
+
+// Dovetails run the full height, so they print without overhangs and drop straight in from above.
+// c grows the outline for the socket; the tab's bottom edge is relieved for elephant's foot.
+module dovetail(y, len, w0, w1, c = 0) {                       // root at s = 0, points toward the bend
+    translate([0, y]) offset(delta = c) polygon([[2, -w0 / 2], [0, -w0 / 2], [-len, -w1 / 2], [-len, w1 / 2], [0, w0 / 2], [2, w0 / 2]]);
+}
+module tub_tab_2d(c = 0)  { for (m = [-1, 1]) dovetail(m * 32, 6, 7, 10, c); }
+module rim_tab_2d(c = 0)  { for (m = [-1, 1]) dovetail(m * (rim_width / 2 - 4.2), 3, 2.4, 3.4, c); }
+module tub_tabs() {
+    leg() translate([tub_seam + seam_gap, 0, -depth]) {
+        linear_extrude(0.41) tub_tab_2d(-0.3);
+        translate([0, 0, 0.4]) linear_extrude(depth - 0.6) tub_tab_2d();   // 0.2 low so the rim still seats
+    }
+}
+module rim_tabs() {
+    leg() translate([rim_seam + seam_gap, 0, 0]) {
+        linear_extrude(wall - 0.39) rim_tab_2d();
+        translate([0, 0, wall - 0.4]) linear_extrude(0.4) rim_tab_2d(-0.25);
+    }
+}
+module tub_sockets() { both() leg() translate([tub_seam, 0, -depth - 1]) linear_extrude(depth + 2) tub_tab_2d(tab_clear); }
+module rim_sockets() { both() leg() translate([rim_seam, 0, -1]) linear_extrude(wall + 2) rim_tab_2d(tab_clear); }
 
 module tub() {
     difference() { vee(tub_leg, insert_width, tub_corner_r, -depth, 0, cb = edge_chamfer); hollows(); }
@@ -121,10 +144,10 @@ module rim() {
 }
 module right() { intersection() { children(); translate([0, -300, -50]) cube([300, 600, 100]); } }
 
-module tub_center() { intersection() { tub(); span(-200, tub_seam - seam_gap); } }
-module tub_leg_r()  { right() intersection() { tub(); span(tub_seam + seam_gap, 300); } }
-module rim_center() { intersection() { rim(); span(-200, rim_seam - seam_gap); } }
-module rim_end_r()  { right() intersection() { rim(); span(rim_seam + seam_gap, 300); } }
+module tub_center() { difference() { intersection() { tub(); span(-200, tub_seam - seam_gap); } tub_sockets(); } }
+module tub_leg_r()  { right() intersection() { tub(); span(tub_seam + seam_gap, 300); } tub_tabs(); }
+module rim_center() { difference() { intersection() { rim(); span(-200, rim_seam - seam_gap); } rim_sockets(); } }
+module rim_end_r()  { right() intersection() { rim(); span(rim_seam + seam_gap, 300); } rim_tabs(); }
 
 module exploded(d) {
     color("SteelBlue") tub_center();
@@ -149,6 +172,7 @@ else if (part == "tub_legs") for (i = [0, 1])
         else translate([tub_seam + tub_leg, 0, 0]) rotate(-half) mirror([1, 0, 0]) tub_leg_r();
 else if (part == "rim_center") translate([0, 0, wall]) rotate([0, 180, 0]) rim_center();
 else if (part == "rim_ends") for (i = [0, 1])
-    translate([(i ? 1 : -1) * gap / 2, 0, wall]) rotate([0, 180, 0]) translate([-(i ? 1 : -1) * 0, 0, 0])
+    translate([(i ? 1 : -1) * (gap / 2 + 3), 0, wall])   // 3 = rim tab length
+        rotate([0, 180, 0]) translate([-(i ? 1 : -1) * 0, 0, 0])
         if (i == 0) translate([-rim_seam, 0, 0]) rotate(half) rim_end_r();
         else translate([rim_seam, 0, 0]) rotate(-half) mirror([1, 0, 0]) rim_end_r();

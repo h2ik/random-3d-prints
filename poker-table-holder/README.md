@@ -25,19 +25,21 @@ The length, insert width and bend angle are **estimates**.
 
 | Plate | Pieces | Time | PETG |
 | --- | --- | --- | --- |
-| 1 | Cup tub | 1 h 07 min | 31 g |
-| 2 | Two chip-groove tubs | 2 h 40 min | 77 g |
-| 3 | Center rim | 36 min | 13 g |
-| 4 | Two end rims | 32 min | 11 g |
+| 1 | Cup tub | 1 h 09 min | 31 g |
+| 2 | Two chip-groove tubs | 2 h 45 min | 79 g |
+| 3 | Center rim | 37 min | 13 g |
+| 4 | Two end rims | 33 min | 11 g |
 
-One holder takes about 5 hours and 132 g (OrcaSlicer 2.3.2 estimates).
+One holder takes about 5 hours and 134 g (OrcaSlicer 2.3.2 estimates).
 
 ## Assembly
 
-1. Dry-fit everything. The small pegs on the tubs fit the pockets under the rims.
-2. On a flat surface, glue the two chip-groove tubs to the cup tub, end to end.
+Every seam locks together with dovetail tabs, and small pegs on the tubs fit pockets under the rims.
+
+1. Dry-fit everything. If the dovetails are too tight, raise `tab_clear` (0.15 mm per side) or sand them lightly.
+2. On a flat surface, glue the two chip-groove tubs to the cup tub. The dovetails slide in from above.
 3. Glue the center rim on top. It bridges both tub seams.
-4. Glue on the two end rims and clamp until cured.
+4. Lower the two end rims into the center rim's sockets, glue, and clamp until cured.
 
 Use epoxy or a gel superglue; PETG doesn't bond with PVA or ordinary wood glue. For wet cups, run a bead around the cup well where the rim meets the tub.
 
@@ -68,6 +70,7 @@ Already set in the 3MF for a Bambu Lab A1 mini with a 0.4 mm nozzle:
 | `groove_w` | 41 | Chip groove opening |
 | `groove_rows` | 2 | Grooves side by side per leg, 1 or 2 |
 | `wall` | 2.5 | Walls, floor and rim thickness |
+| `tab_clear` | 0.15 | Dovetail clearance per side |
 
 Legs up to about 170 mm (`cutout_leg`) still fit the A1 mini plates.
 
