@@ -36,7 +36,7 @@ One holder takes about 5 hours and 134 g (OrcaSlicer 2.3.2 estimates).
 
 Every seam locks together with dovetail tabs, and small pegs on the tubs fit pockets under the rims.
 
-1. Dry-fit everything. If the dovetails are too tight, raise `tab_clear` (0.15 mm per side) or sand them lightly.
+1. Dry-fit everything. If the dovetails are too tight, raise `tab_clear` (0.08 mm per side; 0.15 printed loose) or sand them lightly.
 2. On a flat surface, glue the two chip-groove tubs to the cup tub. The dovetails slide in from above.
 3. Glue the center rim on top. It bridges both tub seams.
 4. Lower the two end rims into the center rim's sockets, glue, and clamp until cured.
@@ -70,7 +70,7 @@ Already set in the 3MF for a Bambu Lab A1 mini with a 0.4 mm nozzle:
 | `groove_w` | 41 | Chip groove opening |
 | `groove_rows` | 2 | Grooves side by side per leg, 1 or 2 |
 | `wall` | 2.5 | Walls, floor and rim thickness |
-| `tab_clear` | 0.15 | Dovetail clearance per side |
+| `tab_clear` | 0.08 | Dovetail clearance per side |
 
 Legs up to about 170 mm (`cutout_leg`) still fit the A1 mini plates.
 

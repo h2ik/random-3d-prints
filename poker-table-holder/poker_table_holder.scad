@@ -37,7 +37,7 @@ seam_gap      = 0.1;     // glue gap per face
 peg_d         = 3;
 peg_h         = 1.2;
 peg_clear     = 0.4;     // on diameter
-tab_clear     = 0.15;    // per side, dovetail tabs in the tub and rim seams (raise it if they're tight)
+tab_clear     = 0.08;    // per side, dovetail tabs in the tub and rim seams (0.15 printed loose in PETG)
 
 /* [Output] */
 part = "assembled";      // [assembled, exploded, section, tub_center, tub_legs, rim_center, rim_ends]
