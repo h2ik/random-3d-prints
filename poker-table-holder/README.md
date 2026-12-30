@@ -8,12 +8,11 @@ Drop-in replacement tray for the V-shaped cutouts at the corners of an octagon p
 
 ![Cross section through the chip grooves](images/section.png)
 
-## Before you print all of it
+## Fit
 
-The length, insert width and bend angle are **estimates**.
+Sized for a cutout measured with a tape: each leg 6 1/2" along the outside edge and 5 1/4" along the inside, 3 1/2" wide, at an octagon's 135° corner. The tub has about 1 mm of play per side, and the rim overlaps the ends by 8 mm to hide small errors in the leg length.
 
-1. Print **plate 1** (cup piece) first and drop it into the cutout at the bend. It has the full insert width and the bend angle, so it checks both.
-2. Measure **one leg of the cutout along its long side**, the edge nearest the outside of the table, from the end corner to the bend. The default model expects about 151 mm. If yours differs, put the measurement in `cutout_leg` and re-export the other plates.
+**Print plate 1 (cup piece) first** and drop it into the cutout at the bend to check the width and angle. For a different table, change `cutout_leg` and `cutout_width`, and keep `insert_width` about 2 mm under the cutout width.
 
 ## Files
 
@@ -25,12 +24,12 @@ The length, insert width and bend angle are **estimates**.
 
 | Plate | Pieces | Time | PETG |
 | --- | --- | --- | --- |
-| 1 | Cup tub | 1 h 09 min | 31 g |
-| 2 | Two chip-groove tubs | 2 h 45 min | 79 g |
-| 3 | Center rim | 37 min | 13 g |
-| 4 | Two end rims | 33 min | 11 g |
+| 1 | Cup tub | 1 h 10 min | 32 g |
+| 2 | Two chip-groove tubs | 3 h 05 min | 89 g |
+| 3 | Center rim | 39 min | 14 g |
+| 4 | Two end rims | 39 min | 14 g |
 
-One holder takes about 5 hours and 134 g (OrcaSlicer 2.3.2 estimates).
+One holder takes about 5.5 hours and 149 g (OrcaSlicer 2.3.2 estimates).
 
 ## Assembly
 
@@ -58,21 +57,22 @@ Already set in the 3MF for a Bambu Lab A1 mini with a 0.4 mm nozzle:
 
 | Parameter | Default | Notes |
 | --- | --- | --- |
-| `cutout_leg` | 0 | Long-side edge of one cutout leg. When set, it replaces `total_length` |
-| `total_length` | 280 | Estimated. Rim, end to end |
+| `cutout_leg` | 165.1 | Outside edge of one cutout leg, corner to bend |
+| `cutout_width` | 88.9 | Width of the cutout |
+| `total_length` | 280 | Rim, end to end. Only used when `cutout_leg` is 0 |
 | `length_along` | `center` | Where that was measured: `center`, `tips`, `inside` or `outside` |
-| `rim_width` | 98.43 | Outside width |
-| `insert_width` | 85.73 | Estimated. The part that drops into the cutout |
-| `bend_angle` | 135 | Estimated |
+| `rim_width` | 101.6 | Outside width |
+| `insert_width` | 87 | The part that drops into the cutout |
+| `bend_angle` | 135 | Octagon corner |
 | `depth` | 12.7 | Below the table surface |
-| `lip` | 6.35 | Rim overhang |
+| `end_lip` | 8 | Rim overhang past the tub at the ends |
 | `cup_d` | 76.2 | |
 | `groove_w` | 41 | Chip groove opening |
 | `groove_rows` | 2 | Grooves side by side per leg, 1 or 2 |
 | `wall` | 2.5 | Walls, floor and rim thickness |
 | `tab_clear` | 0.08 | Dovetail clearance per side |
 
-Legs up to about 170 mm (`cutout_leg`) still fit the A1 mini plates.
+Legs up to about 168 mm (`cutout_leg`) still fit the A1 mini plates.
 
 ## License
 

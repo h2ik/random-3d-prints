@@ -9,14 +9,16 @@
 // Z=0 is the table surface (underside of the rim).
 
 /* [Measurements] */
-total_length  = 280;     // rim, end to end (estimated)
+// Measured on the table, 1/4 inch tape accuracy
+cutout_leg    = 165.1;   // 6 1/2": outside edge of ONE leg of the cutout, corner to bend (0 = use total_length)
+cutout_width  = 88.9;    // 3 1/2": width of the cutout
+total_length  = 280;     // rim, end to end. Only used when cutout_leg = 0
 length_along  = "center";// [center, tips, inside, outside] how total_length was measured
-cutout_leg    = 0;       // BEST: long-side edge of ONE leg of the cutout, corner to bend (0 = use total_length)
-rim_width     = 98.43;   // outside width
-insert_width  = 85.73;   // part that drops into the cutout (estimated)
-bend_angle    = 135;     // estimated
+rim_width     = 101.6;   // outside width: overlaps the felt 6.35 per side
+insert_width  = 87.0;    // part that drops into the cutout: about 1 mm of play per side
+bend_angle    = 135;     // octagon corner
 depth         = 12.7;    // how far the tub hangs below the table surface
-lip           = 6.35;    // rim overhang at the ends
+end_lip       = 8;       // rim overhang past the tub at the ends (covers slack in the leg measurement)
 cup_d         = 76.2;
 groove_w      = 41;      // chip groove opening at the top
 wall          = 2.5;     // walls, floor and rim thickness
@@ -47,10 +49,10 @@ half   = (180 - bend_angle) / 2;           // each leg swings back by this much
 miter  = tan(half);
 leg_offset = length_along == "outside" ? -rim_width / 2 * miter
            : length_along == "inside"  ?  rim_width / 2 * miter : 0;
-rim_leg = cutout_leg > 0 ? cutout_leg - leg_clearance - insert_width / 2 * miter + lip
+rim_leg = cutout_leg > 0 ? cutout_leg - leg_clearance - cutout_width / 2 * miter + end_lip
         : length_along == "tips" ? (total_length / 2 - rim_width / 2 * sin(half)) / cos(half)
         : total_length / 2 + leg_offset;    // centerline, bend to end
-tub_leg  = rim_leg - lip;
+tub_leg  = rim_leg - end_lip;
 tub_seam = cup_d / 2 + wall;
 g_start  = tub_seam + bulkhead;
 g_end    = tub_leg - bulkhead;
@@ -65,6 +67,7 @@ echo(rim_leg = rim_leg, tub_leg = tub_leg, groove_length = g_end - g_start, groo
      rim_center_width = 2 * (rim_seam * cos(half) + rim_width / 2 * sin(half)));
 assert(g_end > g_start, "legs too short for a chip groove");
 assert(groove_rows == 1 || 2 * g_y - groove_w >= 1.2, "two grooves don't fit: use groove_rows = 1 or a narrower groove");
+assert(cutout_leg == 0 || insert_width < cutout_width, "insert_width must be smaller than cutout_width");
 assert(tub_leg > rim_seam + 10, "rim_seam too far out");
 
 module leg() { rotate(-half) children(); }                    // +X runs down the right leg
@@ -159,7 +162,7 @@ module exploded(d) {
 }
 
 // print layouts, sitting on Z=0. Legs/ends lie square to the bed, side by side.
-gap = 3;
+gap = 2;
 if (part == "assembled") exploded(0);
 else if (part == "exploded") exploded(70);
 else if (part == "section") {                                  // cut across the right leg, through the grooves
